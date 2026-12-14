@@ -5,12 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/**
- * Carga la ventana principal definida en main-view.fxml.
- * Antes de ejecutar, crea la base con scripts/museo_mysql.sql.
- */
 public class App extends Application {
-
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(App.class.getResource("view/main-view.fxml"));

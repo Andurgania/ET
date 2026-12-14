@@ -12,15 +12,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Implementación de VisitaDAO para MySQL.
- * <p>
- * Cada método abre su conexión y cierra en un finally el ResultSet, el
- * PreparedStatement y la Connection, aunque ocurra un error.
- */
 public class VisitaDAOImpl implements VisitaDAO {
-
-    // Valores de la tabla tipo_visita (ver scripts/museo_mysql.sql).
     private static final int ID_TIPO_ESCOLAR = 1;
     private static final int ID_TIPO_PUBLICO_GENERAL = 2;
 
@@ -47,7 +39,6 @@ public class VisitaDAOImpl implements VisitaDAO {
                             String nombre = resultado.getString("nombre");
                             int visitantes = resultado.getInt("visitantes");
 
-                            // El id_tipo indica qué subclase se debe reconstruir.
                             Visita visita;
                             if (idTipo == ID_TIPO_ESCOLAR) {
                                 visita = new Escolar(codigo, nombre, visitantes);
@@ -89,7 +80,6 @@ public class VisitaDAOImpl implements VisitaDAO {
                     sentencia.setString(3, visita.getNombre());
                     sentencia.setInt(4, obtenerVisitantes(visita));
 
-                    // executeUpdate devuelve cuántas filas cambiaron: debe ser exactamente 1.
                     int filasAfectadas = sentencia.executeUpdate();
                     if (filasAfectadas != 1) {
                         throw new PersistenciaException("No se registró la visita: la base de datos no confirmó el cambio.");
@@ -117,7 +107,6 @@ public class VisitaDAOImpl implements VisitaDAO {
                     sentencia.setInt(3, obtenerVisitantes(visita));
                     sentencia.setLong(4, visita.getId());
 
-                    // Si nadie tenía ese id (por ejemplo, otra persona lo borró), cambian 0 filas.
                     int filasAfectadas = sentencia.executeUpdate();
                     if (filasAfectadas != 1) {
                         throw new PersistenciaException("No se actualizó: la visita ya no existe en la base de datos.");
@@ -157,9 +146,6 @@ public class VisitaDAOImpl implements VisitaDAO {
         }
     }
 
-    // ---------------------------------------------------------------- apoyo
-
-    /** Traduce la subclase del objeto al id_tipo que se guarda en la tabla. */
     private int obtenerIdTipo(Visita visita) throws PersistenciaException {
         if (visita instanceof Escolar) {
             return ID_TIPO_ESCOLAR;
@@ -169,7 +155,6 @@ public class VisitaDAOImpl implements VisitaDAO {
         throw new PersistenciaException("Tipo de visita no soportado.");
     }
 
-    /** visitantes es atributo de cada subclase, por eso se obtiene según el tipo. */
     private int obtenerVisitantes(Visita visita) throws PersistenciaException {
         if (visita instanceof Escolar escolar) {
             return escolar.getVisitantes();

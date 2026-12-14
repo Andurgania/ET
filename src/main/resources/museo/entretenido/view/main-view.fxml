@@ -16,7 +16,6 @@
             fx:controller="museo.entretenido.controller.MainController"
             prefWidth="1040" prefHeight="680" style="-fx-font-size: 13px;">
 
-    <!-- Arriba: título y buscador -->
     <top>
         <VBox spacing="10">
             <padding>
@@ -33,7 +32,6 @@
         </VBox>
     </top>
 
-    <!-- Izquierda: tabla -->
     <center>
         <TableView fx:id="tabla">
             <BorderPane.margin>
@@ -48,7 +46,6 @@
         </TableView>
     </center>
 
-    <!-- Derecha: formulario -->
     <right>
         <VBox spacing="8" prefWidth="300" minWidth="300">
             <padding>
@@ -88,7 +85,6 @@
                 <Button text="Eliminar" prefWidth="135" onAction="#onEliminar"/>
             </HBox>
 
-            <!-- Área de mensajes y confirmaciones -->
             <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="90" wrapText="true"/>
         </VBox>
     </right>

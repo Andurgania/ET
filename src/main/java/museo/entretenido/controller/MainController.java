@@ -23,18 +23,11 @@ import javafx.scene.layout.VBox;
 
 import java.util.List;
 
-/**
- * Controlador de la ventana principal: buscador, tabla, formulario y área de mensajes.
- * Accede a los datos únicamente a través de VisitaRepository.
- */
 public class MainController {
-
     private static final String TODOS = "Todos";
 
-    // El Repository depende de la interfaz VisitaDAO; aquí se elige la implementación MySQL.
     private final VisitaRepository repository = new VisitaRepository(new VisitaDAOImpl());
 
-    // Única lista observable de la tabla: se crea una vez y solo se actualiza su contenido.
     private final ObservableList<Visita> filas = FXCollections.observableArrayList();
 
     @FXML private TextField txtBuscar;
@@ -59,7 +52,6 @@ public class MainController {
 
     @FXML private Label lblMensaje;
 
-    /** Visita que se está editando; null cuando el formulario registra una nueva. */
     private Visita visitaEnEdicion;
 
     @FXML
@@ -74,26 +66,21 @@ public class MainController {
         colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        // Polimorfismo: cada fila responde obtenerResultado() según su subclase.
         colResultado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().obtenerResultado()));
         tabla.setItems(filas);
         tabla.setPlaceholder(new Label("No hay visitas para mostrar."));
 
-        // Seleccionar una fila carga sus datos en el formulario.
         tabla.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) -> {
             if (actual != null) {
                 cargarEnFormulario(actual);
             }
         });
 
-        // Filtrar al escribir.
         txtBuscar.textProperty().addListener((obs, anterior, actual) -> filtrar());
 
         limpiarFormulario();
         cargarDatos();
     }
-
-    // ---------------------------------------------------------------- acciones
 
     @FXML
     private void onNuevo() {
@@ -147,7 +134,7 @@ public class MainController {
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION,
                 "¿Eliminar " + describir(seleccionada) + "?", ButtonType.OK, ButtonType.CANCEL);
         confirmacion.setHeaderText("Confirma la eliminación");
-        // Cancelar o cerrar el cuadro con la X se interpretan como cancelación.
+
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
             mostrarInfo("Eliminación cancelada.");
             return;
@@ -163,9 +150,6 @@ public class MainController {
         }
     }
 
-    // ---------------------------------------------------------------- apoyo
-
-    /** Lee todas las visitas desde la base de datos y las muestra en la tabla. */
     private void cargarDatos() {
         try {
             repository.cargar();
@@ -177,10 +161,6 @@ public class MainController {
         }
     }
 
-    /**
-     * Aplica el buscador y el filtro de tipo. No modifica la base de datos:
-     * solo cambia qué filas se muestran.
-     */
     private void filtrar() {
         String texto = txtBuscar.getText();
         String tipo = cbFiltroTipo.getValue();
@@ -233,7 +213,6 @@ public class MainController {
         mostrarInfo("Editando " + describir(visita) + ". Al terminar, presiona Guardar cambios.");
     }
 
-    /** Muestra solo los campos del tipo seleccionado. */
     private void actualizarCamposPorTipo() {
         boolean esEscolar = Escolar.TIPO.equals(cbTipo.getValue());
         boolean esGeneral = PublicoGeneral.TIPO.equals(cbTipo.getValue());

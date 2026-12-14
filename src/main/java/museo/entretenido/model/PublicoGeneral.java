@@ -1,12 +1,6 @@
 package museo.entretenido.model;
 
-/**
- * Visita de público general.
- * <p>
- * Regla: un guía por cada 25 visitantes o fracción.
- */
 public class PublicoGeneral extends Visita {
-
     public static final String TIPO = "Público General";
     public static final int VISITANTES_POR_GUIA = 25;
 
@@ -21,7 +15,6 @@ public class PublicoGeneral extends Visita {
         return visitantes;
     }
 
-    /** @param visitantes cantidad de visitantes del grupo, mayor que cero. */
     public void setVisitantes(int visitantes) {
         if (visitantes <= 0) {
             throw new IllegalArgumentException("Los visitantes deben ser un número positivo.");
@@ -34,9 +27,6 @@ public class PublicoGeneral extends Visita {
         return TIPO;
     }
 
-    /**
-     * Ejemplo: 20 visitantes -> 20 / 25 = 0 y sobran 20 (una fracción) -> 1 guía.
-     */
     @Override
     public int calcularGuias() {
         int guias = visitantes / VISITANTES_POR_GUIA;
