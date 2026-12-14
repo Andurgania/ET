@@ -71,7 +71,7 @@ src/main/java/
 src/main/resources/museo/entretenido/view/
 └── main-view.fxml                        Pantalla única (Scene Builder)
 scripts/museo_mysql.sql                   Script de la base de datos
-docs/MER.png                              Modelo entidad-relación (fuente: docs/MER.dot)
+docs/MER.png                              Modelo entidad-relación
 ```
 
 Recorrido de una operación: **Vista → Controlador → Repository → DAO → ConexionBD → MySQL**.
