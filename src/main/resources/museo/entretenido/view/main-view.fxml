@@ -24,10 +24,10 @@
             </padding>
             <Label text="Museo — Modalidades de visita" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
             <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="Buscar por código o nombre:" minWidth="-Infinity"/>
-                <TextField fx:id="txtBuscar" promptText="Escribe parte del código o del nombre" HBox.hgrow="ALWAYS"/>
-                <Label text="Tipo:" minWidth="-Infinity"/>
-                <ComboBox fx:id="cbFiltroTipo" prefWidth="170" minWidth="-Infinity"/>
+                <Label text="Buscar por código o nombre:"/>
+                <TextField fx:id="txtBuscar" promptText="Escribe parte del código o del nombre" prefWidth="300"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="170"/>
             </HBox>
             <Label fx:id="lblResumen" text="Mostrando 0 de 0"/>
         </VBox>
@@ -83,7 +83,7 @@
             <Separator/>
             <HBox spacing="8">
                 <Button text="Nuevo" prefWidth="135" onAction="#onNuevo"/>
-                <Button fx:id="btnGuardar" text="Guardar" defaultButton="true" prefWidth="135" onAction="#onGuardar"/>
+                <Button fx:id="btnGuardar" text="Guardar" prefWidth="135" onAction="#onGuardar"/>
             </HBox>
             <HBox spacing="8">
                 <Button text="Cancelar" prefWidth="135" onAction="#onCancelar"/>
