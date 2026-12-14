@@ -5,10 +5,11 @@ Examen Transversal DSY1102 · Caso 13 · Sección 006.
 Aplicación de escritorio JavaFX que registra, lista, edita y elimina modalidades de visita de un museo
 (**Escolar** y **Público General**) y estima cuántos guías necesita cada grupo. Los datos se guardan en MySQL.
 
-## Integrantes
+ ## Integrantes
 
- Nombre 
- _Yusara Berrios_  _Marcelo Duran_  _Pablo Romero_ 
+- Yusara Berrios
+- Marcelo Duran
+- Pablo Romero
 
 ## Reglas de negocio
 
