@@ -7,8 +7,8 @@ package museo.entretenido.model;
  * Los métodos set rechazan los datos inválidos con una IllegalArgumentException
  * cuyo mensaje explica el motivo.
  * <p>
- * Implementa EstimadorGuias: cada subclase define calcularGuias() con su propia
- * regla, y obtenerResultado() arma el texto a partir de ese cálculo.
+ * Implementa EstimadorGuias: calcularGuias() es abstracto (cada subclase tiene
+ * su propia regla) y obtenerResultado() arma el texto a partir de ese cálculo.
  */
 public abstract class Visita implements EstimadorGuias {
 
@@ -69,6 +69,9 @@ public abstract class Visita implements EstimadorGuias {
 
     /** @return tipo de la visita: "Escolar" o "Público General". */
     public abstract String getTipo();
+
+    /** @return guías necesarios; cada subclase define su propia regla. */
+    public abstract int calcularGuias();
 
     /**
      * Arma el texto del listado usando calcularGuias(), que cada subclase
