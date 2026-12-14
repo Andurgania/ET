@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="museo.entretenido.controller.MainController"
+            prefWidth="1040" prefHeight="620" style="-fx-font-size: 13px;">
+
+    <!-- Arriba: título y buscador -->
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="16" right="16" bottom="8" left="16"/>
+            </padding>
+            <Label text="Museo — Modalidades de visita" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar por código o nombre:" minWidth="-Infinity"/>
+                <TextField fx:id="txtBuscar" promptText="Escribe parte del código o del nombre" HBox.hgrow="ALWAYS"/>
+                <Label text="Tipo:" minWidth="-Infinity"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="170" minWidth="-Infinity"/>
+            </HBox>
+            <Label fx:id="lblResumen" text="Mostrando 0 de 0"/>
+        </VBox>
+    </top>
+
+    <!-- Izquierda: tabla -->
+    <center>
+        <TableView fx:id="tabla">
+            <BorderPane.margin>
+                <Insets top="8" right="8" bottom="8" left="16"/>
+            </BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="310"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140"/>
+                <TableColumn fx:id="colResultado" text="Resultado" prefWidth="110"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Derecha: formulario -->
+    <right>
+        <VBox spacing="8" prefWidth="300" minWidth="300">
+            <padding>
+                <Insets top="8" right="16" bottom="8" left="8"/>
+            </padding>
+            <Label text="Datos de la modalidad" style="-fx-font-weight: bold;"/>
+
+            <Label text="Código"/>
+            <TextField fx:id="txtCodigo" promptText="Ejemplo: A-01"/>
+            <Label text="Nombre"/>
+            <TextField fx:id="txtNombre" promptText="Texto descriptivo"/>
+            <Label text="Tipo"/>
+            <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"/>
+
+            <Separator/>
+            <Label fx:id="lblSinTipo" text="Selecciona un tipo para ver sus campos." wrapText="true"/>
+
+            <VBox fx:id="panelEscolar" spacing="6">
+                <Label text="Campos de Escolar" style="-fx-font-weight: bold;"/>
+                <Label text="Visitantes"/>
+                <TextField fx:id="txtVisitantesEscolar" promptText="Ejemplo: 20"/>
+                <Label text="1 guía por cada 15 visitantes o fracción." wrapText="true"/>
+            </VBox>
+
+            <VBox fx:id="panelGeneral" spacing="6">
+                <Label text="Campos de Público General" style="-fx-font-weight: bold;"/>
+                <Label text="Visitantes"/>
+                <TextField fx:id="txtVisitantesGeneral" promptText="Ejemplo: 20"/>
+                <Label text="1 guía por cada 25 visitantes o fracción." wrapText="true"/>
+            </VBox>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button text="Nuevo" prefWidth="135" onAction="#onNuevo"/>
+                <Button fx:id="btnGuardar" text="Guardar" defaultButton="true" prefWidth="135" onAction="#onGuardar"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Cancelar" prefWidth="135" onAction="#onCancelar"/>
+                <Button text="Eliminar" prefWidth="135" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </right>
+
+    <!-- Abajo: área de mensajes -->
+    <bottom>
+        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true">
+            <BorderPane.margin>
+                <Insets top="0" right="16" bottom="16" left="16"/>
+            </BorderPane.margin>
+        </Label>
+    </bottom>
+</BorderPane>
