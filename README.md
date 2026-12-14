@@ -9,7 +9,7 @@ Aplicación de escritorio JavaFX que registra, lista, edita y elimina modalidade
 
 | Nombre | Usuario GitHub |
 |---|---|
-| _(completar)_ | _(completar)_ |
+| _Yusara Berrios_ |
 
 ## Reglas de negocio
 
