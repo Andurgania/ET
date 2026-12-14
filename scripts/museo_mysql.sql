@@ -31,8 +31,6 @@ CREATE TABLE visita (
     CONSTRAINT pk_visita PRIMARY KEY (id),
     CONSTRAINT fk_visita_tipo FOREIGN KEY (id_tipo) REFERENCES tipo_visita (id_tipo),
     CONSTRAINT uq_visita_codigo UNIQUE (codigo),
-    CONSTRAINT ck_visita_codigo CHECK (codigo <> ''),
-    CONSTRAINT ck_visita_nombre CHECK (nombre <> ''),
     CONSTRAINT ck_visita_visitantes CHECK (visitantes > 0)
 );
 
@@ -47,7 +45,4 @@ INSERT INTO visita (id_tipo, codigo, nombre, visitantes) VALUES (1, 'A-01', 'Eje
 INSERT INTO visita (id_tipo, codigo, nombre, visitantes) VALUES (2, 'B-02', 'Ejemplo B', 20);
 
 -- Para revisar los datos después de usar la aplicación:
-SELECT v.id, v.codigo, v.nombre, t.descripcion AS tipo, v.visitantes
-FROM visita v
-JOIN tipo_visita t ON t.id_tipo = v.id_tipo
-ORDER BY v.id;
+SELECT id, id_tipo, codigo, nombre, visitantes FROM visita ORDER BY id;
