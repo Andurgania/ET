@@ -89,7 +89,7 @@ public class VisitaDAOImpl implements VisitaDAO {
                     sentencia.setString(3, visita.getNombre());
                     sentencia.setInt(4, obtenerVisitantes(visita));
 
-                    // executeUpdate devuelve cuántas filas cambiaron: un INSERT debe agregar 1.
+                    // executeUpdate devuelve cuántas filas cambiaron: debe ser exactamente 1.
                     int filasAfectadas = sentencia.executeUpdate();
                     if (filasAfectadas != 1) {
                         throw new PersistenciaException("No se registró la visita: la base de datos no confirmó el cambio.");
@@ -119,7 +119,7 @@ public class VisitaDAOImpl implements VisitaDAO {
 
                     // Si nadie tenía ese id (por ejemplo, otra persona lo borró), cambian 0 filas.
                     int filasAfectadas = sentencia.executeUpdate();
-                    if (filasAfectadas == 0) {
+                    if (filasAfectadas != 1) {
                         throw new PersistenciaException("No se actualizó: la visita ya no existe en la base de datos.");
                     }
                 } finally {
@@ -143,7 +143,7 @@ public class VisitaDAOImpl implements VisitaDAO {
                     sentencia.setLong(1, id);
 
                     int filasAfectadas = sentencia.executeUpdate();
-                    if (filasAfectadas == 0) {
+                    if (filasAfectadas != 1) {
                         throw new PersistenciaException("No se eliminó: la visita ya no existe en la base de datos.");
                     }
                 } finally {
