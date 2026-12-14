@@ -230,7 +230,7 @@ public class MainController {
             txtVisitantesGeneral.setText(String.valueOf(general.getVisitantes()));
         }
         btnGuardar.setText("Guardar cambios");
-        mostrarInfo("Editando " + describir(visita) + ". Modifica los datos y presiona Guardar cambios.");
+        mostrarInfo("Editando " + describir(visita) + ". Al terminar, presiona Guardar cambios.");
     }
 
     /** Muestra solo los campos del tipo seleccionado. */

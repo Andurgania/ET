@@ -14,7 +14,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="museo.entretenido.controller.MainController"
-            prefWidth="1040" prefHeight="620" style="-fx-font-size: 13px;">
+            prefWidth="1040" prefHeight="680" style="-fx-font-size: 13px;">
 
     <!-- Arriba: título y buscador -->
     <top>
@@ -37,7 +37,7 @@
     <center>
         <TableView fx:id="tabla">
             <BorderPane.margin>
-                <Insets top="8" right="8" bottom="8" left="16"/>
+                <Insets top="8" right="8" bottom="16" left="16"/>
             </BorderPane.margin>
             <columns>
                 <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
@@ -52,7 +52,7 @@
     <right>
         <VBox spacing="8" prefWidth="300" minWidth="300">
             <padding>
-                <Insets top="8" right="16" bottom="8" left="8"/>
+                <Insets top="8" right="16" bottom="16" left="8"/>
             </padding>
             <Label text="Datos de la modalidad" style="-fx-font-weight: bold;"/>
 
@@ -68,15 +68,13 @@
 
             <VBox fx:id="panelEscolar" spacing="6">
                 <Label text="Campos de Escolar" style="-fx-font-weight: bold;"/>
-                <Label text="Visitantes"/>
-                <TextField fx:id="txtVisitantesEscolar" promptText="Ejemplo: 20"/>
+                <TextField fx:id="txtVisitantesEscolar" promptText="Visitantes (ejemplo: 20)"/>
                 <Label text="1 guía por cada 15 visitantes o fracción." wrapText="true"/>
             </VBox>
 
             <VBox fx:id="panelGeneral" spacing="6">
                 <Label text="Campos de Público General" style="-fx-font-weight: bold;"/>
-                <Label text="Visitantes"/>
-                <TextField fx:id="txtVisitantesGeneral" promptText="Ejemplo: 20"/>
+                <TextField fx:id="txtVisitantesGeneral" promptText="Visitantes (ejemplo: 20)"/>
                 <Label text="1 guía por cada 25 visitantes o fracción." wrapText="true"/>
             </VBox>
 
@@ -89,15 +87,9 @@
                 <Button text="Cancelar" prefWidth="135" onAction="#onCancelar"/>
                 <Button text="Eliminar" prefWidth="135" onAction="#onEliminar"/>
             </HBox>
+
+            <!-- Área de mensajes y confirmaciones -->
+            <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="90" wrapText="true"/>
         </VBox>
     </right>
-
-    <!-- Abajo: área de mensajes -->
-    <bottom>
-        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true">
-            <BorderPane.margin>
-                <Insets top="0" right="16" bottom="16" left="16"/>
-            </BorderPane.margin>
-        </Label>
-    </bottom>
 </BorderPane>
