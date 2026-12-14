@@ -8,7 +8,7 @@ Aplicación de escritorio JavaFX que registra, lista, edita y elimina modalidade
 ## Integrantes
 
 | Nombre | 
-| _Yusara Berrios_ |
+| _Yusara Berrios_ | | _Marcelo Duran_ | | _Pablo Romero_ |
 
 ## Reglas de negocio
 
